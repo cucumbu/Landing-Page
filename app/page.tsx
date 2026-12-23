@@ -65,7 +65,7 @@ export default function Home() {
             <p className={styles.heroText}>
               Turn every tool into a trusted teammate. Cucumbu is launching
               soon, bringing an agent that can join a meeting, draft the email,
-              or sync Slack threads while you stay focused and brainstrong.
+              or sync Slack threads while you stay focused and creative.
             </p>
             <div className={styles.heroActions}>
               <button
@@ -90,10 +90,6 @@ export default function Home() {
                 &middot;
               </span>
               <span>No credit card</span>
-              <span className={styles.heroSubtextDot} aria-hidden="true">
-                &middot;
-              </span>
-              <span>500+ Hours Saved</span>
             </div>
           </div>
           <div className={styles.heroPanel}>
