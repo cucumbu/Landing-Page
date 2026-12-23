@@ -30,7 +30,7 @@ export default function BetaModal({ isOpen, onClose }: BetaModalProps) {
       if (data.success) {
         setMessage({
           success: true,
-          text: 'Sign up successful. We will notify you once cucumbu launches this October.',
+          text: 'Sign up successful. We will notify you once cucumbu launches.',
         })
         ;(e.target as HTMLFormElement).reset()
         setTimeout(() => {
@@ -56,8 +56,8 @@ export default function BetaModal({ isOpen, onClose }: BetaModalProps) {
         <button className={styles.modalClose} onClick={onClose}>
           &times;
         </button>
-        <h2>Launching this October</h2>
-        <p>Get on the waitlist for Cucumbu and be among the first to transform your workspace with autonomous AI when we launch this October.</p>
+        <h2>Launching soon</h2>
+        <p>Get on the waitlist for Cucumbu and be among the first to transform your workspace with autonomous AI when we launch.</p>
 
         <form onSubmit={handleSubmit}>
           <div className={styles.formGroup}>
