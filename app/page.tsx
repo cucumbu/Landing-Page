@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import BetaModal from '@/components/BetaModal'
+import HeroVideo from '@/components/HeroVideo'
 import styles from '@/components/Home.module.css'
 
 function AzureLogo({ size = 16 }: { size?: number }) {
@@ -96,12 +97,7 @@ export default function Home() {
             </div>
           </div>
           <div className={styles.heroPanel}>
-            <video className={styles.heroVideo} autoPlay muted loop playsInline>
-              <source
-                src="/cucumbu-launch.mp4"
-                type="video/mp4"
-              />
-            </video>
+            <HeroVideo src="/cucumbu-launch.mp4" />
           </div>
           <div className={styles.scrollingRibbon}>
             <div className={styles.ribbonTrack}>

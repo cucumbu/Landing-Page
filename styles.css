@@ -278,6 +278,49 @@ a {
   min-width: 0;
 }
 
+.hero-video-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.mute-button {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14, 15, 12, 0.62);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mute-button:hover {
+  background: rgba(14, 15, 12, 0.85);
+}
+
+.mute-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.mute-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .hero-video {
   width: 100%;
   max-width: none;
