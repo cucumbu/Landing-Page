@@ -48,9 +48,17 @@
             </div>
           </div>
           <div class="hero-panel">
-            <video class="hero-video" autoplay muted loop playsinline>
-              <source src="public/cucumbu-launch.mp4" type="video/mp4" />
-            </video>
+            <div class="hero-video-frame">
+              <video id="hero-video" class="hero-video" autoplay muted loop playsinline>
+                <source src="public/cucumbu-launch.mp4" type="video/mp4" />
+              </video>
+              <button id="mute-button" class="mute-button" type="button" aria-label="Unmute video">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
+                  <path id="mute-icon" d="M16 9.5l5 5M21 9.5l-5 5" />
+                </svg>
+              </button>
+            </div>
           </div>
           <div class="scrolling-ribbon">
             <div class="ribbon-track">
@@ -281,6 +289,23 @@
           console.error('Error:', error);
         }
       });
+
+      // Hero video starts muted; the button turns the sound on and off
+      (function() {
+        const video = document.getElementById('hero-video');
+        const button = document.getElementById('mute-button');
+        const icon = document.getElementById('mute-icon');
+
+        video.addEventListener('volumechange', function() {
+          button.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+          icon.setAttribute('d', video.muted ? 'M16 9.5l5 5M21 9.5l-5 5' : 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11');
+        });
+
+        button.addEventListener('click', function() {
+          video.muted = !video.muted;
+          if (video.paused) video.play().catch(function() {});
+        });
+      })();
 
       // Close modal when clicking outside
       window.onclick = function(event) {
